@@ -36,5 +36,6 @@ int criptografar_arquivo(const char *entrada, const char *saida, int chave) {
 
 // descriptografar eh so criptografar com -chave
 int descriptografar_arquivo(const char *entrada, const char *saida, int chave) {
-    return aplicar_deslocamento(entrada, saida, -chave);
+    int deslocamento = ((chave % 256) + 256) % 256;
+    return aplicar_deslocamento(entrada, saida, (256 - deslocamento) % 256);
 }
