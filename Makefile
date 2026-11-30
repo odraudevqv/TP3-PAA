@@ -4,10 +4,10 @@
 
 
 CC = gcc
-CFLAGS = -Wall -Iheaders   # -Iheaders: acha os .h sem precisar do caminho completo
+CFLAGS = -Wall -IHeaders   # -IHeaders: acha os .h sem precisar do caminho completo
 
 EXEC = programa
-OBJS = obj/main.o obj/boyer-moore.o
+OBJS = obj/main.o obj/boyer-moore.o obj/cifra.o obj/frequencia.o
 
 # se adicionar um novo .c (ex: src/rabin-karp.c), so acrescentar aqui:
 # OBJS = obj/main.o obj/boyer-moore.o obj/rabin-karp.o
@@ -24,8 +24,14 @@ $(EXEC): $(OBJS)
 obj/main.o: main.c
 	$(CC) $(CFLAGS) -c main.c -o obj/main.o
 
-obj/boyer-moore.o: src/boyer-moore.c
-	$(CC) $(CFLAGS) -c src/boyer-moore.c -o obj/boyer-moore.o
+obj/boyer-moore.o: Codigos-fonte/boyer-moore.c
+	$(CC) $(CFLAGS) -c Codigos-fonte/boyer-moore.c -o obj/boyer-moore.o
+
+obj/cifra.o: Codigos-fonte/cifra.c
+	$(CC) $(CFLAGS) -c Codigos-fonte/cifra.c -o obj/cifra.o
+
+obj/frequencia.o: Codigos-fonte/frequencia.c
+	$(CC) $(CFLAGS) -c Codigos-fonte/frequencia.c -o obj/frequencia.o
 
 # para cada novo .c, copiar o padrao acima trocando os nomes, exemplo:
 # obj/rabin-karp.o: src/rabin-karp.c
