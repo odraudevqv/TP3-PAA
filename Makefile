@@ -7,7 +7,7 @@ CC = gcc
 CFLAGS = -Wall -IHeaders   # -IHeaders: acha os .h sem precisar do caminho completo
 
 EXEC = programa
-OBJS = obj/main.o obj/boyer-moore.o obj/cifra.o obj/frequencia.o
+OBJS = obj/main.o obj/interface.o obj/boyer-moore.o obj/kmp.o obj/cifra.o obj/frequencia.o
 
 # se adicionar um novo .c (ex: src/rabin-karp.c), so acrescentar aqui:
 # OBJS = obj/main.o obj/boyer-moore.o obj/rabin-karp.o
