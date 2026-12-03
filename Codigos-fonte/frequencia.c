@@ -32,8 +32,10 @@ static int descobrirChave(const unsigned long long frequencias[TAMANHO_ALFABETO]
         unsigned long long totalLetras = 0;
 
         for (int i = 0; i < 26; i++) {
-            letras[i] = frequencias[(i + 'a' + chave) % TAMANHO_ALFABETO]
-                      + frequencias[(i + 'A' + chave) % TAMANHO_ALFABETO];
+            // so letras minusculas: somar tambem as maiusculas fazia a chave k e a
+            // chave k+32 darem resultados quase iguais (maiuscula = minuscula - 32)
+            // e o chute podia errar por 32
+            letras[i] = frequencias[(i + 'a' + chave) % TAMANHO_ALFABETO];
             totalLetras += letras[i];
         }
 
