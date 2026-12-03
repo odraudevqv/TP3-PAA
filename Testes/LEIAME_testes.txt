@@ -1,0 +1,21 @@
+ARQUIVOS DE TESTE
+
+  texto_pt_20MB.txt              20 MB, texto em portugues sem acentos (busca e grafico)
+  pior_caso_bmh_20MB.txt         20 MB, so a letra 'a' (pior caso do Boyer-Moore-Horspool)
+  ab_2MB.txt                     2 MB, letras 'a' e 'b' aleatorias (muitos casamentos parciais)
+  alfabeto_2MB.txt               2 MB, letras de 'a' a 'z' aleatorias (alfabeto grande)
+  texto_pt_20KB_para_cifra.txt   20 KB, para a Tarefa B (a cifra e mostrada na tela)
+
+PADROES SUGERIDOS PARA DIGITAR
+  texto_pt_20MB.txt         de um | Mesmo sem saber o que o futuro reservava | zzzz
+  pior_caso_bmh_20MB.txt    baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa   (b + 49 letras a)
+  ab_2MB.txt                abab | aaaaaaaaab
+  alfabeto_2MB.txt          abc | qwertyuiopasdfghjklzxcvbnm
+
+GRAFICO (opcao 5 do programa -> resultados.csv)
+  Na opcao 5, informe Testes/texto_pt_20MB.txt e um padrao. O programa usa 10%, 20%,
+  ..., 100% do texto e grava resultados.csv. Depois:
+  python Testes/grafico.py resultados.csv grafico.png
+  (sem Python, abra o resultados.csv no Excel/Google Planilhas e crie o grafico la)
+
+CIFRA (opcoes 2, 3 e 4): use texto_pt_20KB_para_cifra.txt.

@@ -21,6 +21,15 @@ void construirTabelaDeslocamento(const char *padrao, int tamPadrao, int tabela[T
 }
 
 int* buscarBoyerMooreHorspool(const char *texto, const char *padrao, int *numOcorrencias) {
+    if (numOcorrencias == NULL) {
+        return NULL;
+    }
+
+    *numOcorrencias = 0;
+    if (texto == NULL || padrao == NULL) {
+        return NULL;
+    }
+
     int tamTexto = strlen(texto);
     int tamPadrao = strlen(padrao);
     int tabela[TAMANHO_ALFABETO];
@@ -28,8 +37,6 @@ int* buscarBoyerMooreHorspool(const char *texto, const char *padrao, int *numOco
     int capacidade = 10;
     int *ocorrencias = malloc(capacidade * sizeof(int));
     int total = 0;
-
-    *numOcorrencias = 0;
 
     if (tamPadrao == 0 || tamPadrao > tamTexto) {
         return ocorrencias;
@@ -49,8 +56,15 @@ int* buscarBoyerMooreHorspool(const char *texto, const char *padrao, int *numOco
         if (j < 0) {
             // achou uma ocorrencia comecando na posicao i
             if (total == capacidade) {
+                int *temporario;
                 capacidade = capacidade * 2;
-                ocorrencias = realloc(ocorrencias, capacidade * sizeof(int));
+                temporario = realloc(ocorrencias, capacidade * sizeof(int));
+                if (temporario == NULL) {
+                    free(ocorrencias);
+                    *numOcorrencias = 0;
+                    return NULL;
+                }
+                ocorrencias = temporario;
             }
             ocorrencias[total] = i;
             total++;
