@@ -156,7 +156,8 @@ int lerOpcaoMenu(void) {
     printf("2 - Criptografar arquivo\n");
     printf("3 - Descriptografar arquivo\n");
     printf("4 - Cifra aleatoria com analise de frequencia\n");
-    printf("5 - Bateria de testes (tempo x tamanho do texto)\n");
+    printf("5 - Quebrar cifra automaticamente\n");
+    printf("6 - Bateria de testes (tempo x tamanho do texto)\n");
     printf("0 - Sair\n");
 
     if (!lerInteiro("Opcao: ", &opcao)) {
@@ -166,7 +167,7 @@ int lerOpcaoMenu(void) {
         return -1;
     }
 
-    if (opcao < 0 || opcao > 5) {
+    if (opcao < 0 || opcao > 6) {
         printf("Opcao invalida.\n");
         return -1;
     }
@@ -251,6 +252,21 @@ void executarCifraAleatoria(void) {
     }
 
     if (criptografar_aleatorio_com_analise(entrada, saida) != 0) {
+        printf("A operacao nao foi concluida.\n");
+    }
+}
+
+void executarQuebraCifra(void) {
+    char entrada[TAMANHO_ENTRADA];
+    char saida[TAMANHO_ENTRADA];
+
+    if (!lerLinha("Arquivo cifrado: ", entrada, sizeof(entrada)) ||
+        !lerLinha("Arquivo de saida: ", saida, sizeof(saida))) {
+        printf("Entrada invalida.\n");
+        return;
+    }
+
+    if (quebrar_cifra(entrada, saida) != 0) {
         printf("A operacao nao foi concluida.\n");
     }
 }

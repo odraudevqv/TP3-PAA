@@ -12,8 +12,8 @@ PADROES SUGERIDOS PARA DIGITAR
   ab_2MB.txt                abab | aaaaaaaaab
   alfabeto_2MB.txt          abc | qwertyuiopasdfghjklzxcvbnm
 
-GRAFICO (opcao 5 do programa -> resultados.csv)
-  Na opcao 5, informe Testes/texto_pt_20MB.txt e um padrao. O programa usa 10%, 20%,
+GRAFICO (opcao 6 do programa -> resultados.csv)
+  Na opcao 6, informe Testes/texto_pt_20MB.txt e um padrao. O programa usa 10%, 20%,
   ..., 100% do texto e grava resultados.csv. Depois:
   python Testes/grafico.py resultados.csv grafico.png
   (sem Python, abra o resultados.csv no Excel/Google Planilhas e crie o grafico la)

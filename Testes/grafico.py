@@ -1,10 +1,3 @@
-# Gera o grafico (duas curvas: KMP e BMH) a partir do resultados.csv
-# que a opcao 5 do programa grava.
-#
-# Uso:  python grafico.py [resultados.csv] [grafico.png]
-# Precisa do matplotlib:  pip install matplotlib
-# (sem Python, abra o resultados.csv no Excel/Google Planilhas e crie o grafico la)
-
 import csv
 import sys
 
@@ -13,8 +6,8 @@ import matplotlib.pyplot as plt
 arquivo_csv = sys.argv[1] if len(sys.argv) > 1 else "resultados.csv"
 arquivo_png = sys.argv[2] if len(sys.argv) > 2 else "grafico.png"
 
-tamanhos = []   # em MB
-kmp = []        # em milissegundos
+tamanhos = []   
+kmp = []        
 bmh = []
 
 with open(arquivo_csv, newline="") as f:

@@ -20,6 +20,9 @@ int main(void) {
                 executarCifraAleatoria();
                 break;
             case 5:
+                executarQuebraCifra();
+                break;
+            case 6:
                 executarBateriaDeTestes();
                 break;
         }

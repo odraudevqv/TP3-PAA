@@ -32,9 +32,6 @@ static int descobrirChave(const unsigned long long frequencias[TAMANHO_ALFABETO]
         unsigned long long totalLetras = 0;
 
         for (int i = 0; i < 26; i++) {
-            // so letras minusculas: somar tambem as maiusculas fazia a chave k e a
-            // chave k+32 darem resultados quase iguais (maiuscula = minuscula - 32)
-            // e o chute podia errar por 32
             letras[i] = frequencias[(i + 'a' + chave) % TAMANHO_ALFABETO];
             totalLetras += letras[i];
         }
@@ -59,6 +56,24 @@ static int descobrirChave(const unsigned long long frequencias[TAMANHO_ALFABETO]
     return palpite;
 }
 
+static int contarFrequencias(const char *nomeArquivo,
+                             unsigned long long frequencias[TAMANHO_ALFABETO],
+                             unsigned long long *total) {
+    FILE *arquivo = fopen(nomeArquivo, "rb");
+    if (arquivo == NULL) {
+        return -1;
+    }
+
+    int caractere;
+    *total = 0;
+    while ((caractere = fgetc(arquivo)) != EOF) {
+        frequencias[(unsigned char)caractere]++;
+        (*total)++;
+    }
+    fclose(arquivo);
+    return 0;
+}
+
 int criptografar_aleatorio_com_analise(const char *entrada, const char *saida) {
     int chave = gerarChaveAleatoria();
 
@@ -66,20 +81,11 @@ int criptografar_aleatorio_com_analise(const char *entrada, const char *saida) {
         return -1;
     }
 
-    FILE *arquivo = fopen(saida, "rb");
-    if (arquivo == NULL) {
-        return -1;
-    }
-
     unsigned long long frequencias[TAMANHO_ALFABETO] = {0};
     unsigned long long total = 0;
-    int caractere;
-
-    while ((caractere = fgetc(arquivo)) != EOF) {
-        frequencias[(unsigned char)caractere]++;
-        total++;
+    if (contarFrequencias(saida, frequencias, &total) != 0) {
+        return -1;
     }
-    fclose(arquivo);
 
     printf("\nFrequencia dos caracteres cifrados:\n");
     for (int i = 0; i < TAMANHO_ALFABETO; i++) {
@@ -97,4 +103,26 @@ int criptografar_aleatorio_com_analise(const char *entrada, const char *saida) {
     printf("Chave real: %d\n", chave);
 
     return 0;
+}
+
+int quebrar_cifra(const char *entrada, const char *saida) {
+    unsigned long long frequencias[TAMANHO_ALFABETO] = {0};
+    unsigned long long total;
+
+    if (contarFrequencias(entrada, frequencias, &total) != 0) {
+        return -1;
+    }
+    if (total == 0) {
+        printf("Nao foi possivel estimar a chave.\n");
+        return -1;
+    }
+
+    int chave = descobrirChave(frequencias);
+    if (chave < 0) {
+        printf("Nao foi possivel estimar a chave.\n");
+        return -1;
+    }
+
+    printf("Chave estimada: %d\n", chave);
+    return descriptografar_arquivo(entrada, saida, chave);
 }
