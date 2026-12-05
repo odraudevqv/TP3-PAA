@@ -16,6 +16,6 @@ GRAFICO (opcao 6 do programa -> resultados.csv)
   Na opcao 6, informe Testes/texto_pt_20MB.txt e um padrao. O programa usa 10%, 20%,
   ..., 100% do texto e grava resultados.csv. Depois:
   python Testes/grafico.py resultados.csv grafico.png
-  (sem Python, abra o resultados.csv no Excel/Google Planilhas e crie o grafico la)
+  
 
 CIFRA (opcoes 2, 3 e 4): use texto_pt_20KB_para_cifra.txt.
