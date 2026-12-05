@@ -1,16 +1,16 @@
 ARQUIVOS DE TESTE
 
-  texto_pt_20MB.txt              20 MB, texto em portugues sem acentos (busca e grafico)
-  pior_caso_bmh_20MB.txt         20 MB, so a letra 'a' (pior caso do Boyer-Moore-Horspool)
-  ab_2MB.txt                     2 MB, letras 'a' e 'b' aleatorias (muitos casamentos parciais)
-  alfabeto_2MB.txt               2 MB, letras de 'a' a 'z' aleatorias (alfabeto grande)
-  texto_pt_20KB_para_cifra.txt   20 KB, para a Tarefa B (a cifra e mostrada na tela)
+  teste1.txt              20 MB, texto em portugues sem acentos (busca e grafico)
+  teste2.txt         20 MB, so a letra 'a' (pior caso do Boyer-Moore-Horspool)
+  teste3.txt                     2 MB, letras 'a' e 'b' aleatorias (muitos casamentos parciais)
+  teste4.txt               2 MB, letras de 'a' a 'z' aleatorias (alfabeto grande)
+  teste5.txt   20 KB, para a Tarefa B (a cifra e mostrada na tela)
 
 PADROES SUGERIDOS PARA DIGITAR
-  texto_pt_20MB.txt         de um | Mesmo sem saber o que o futuro reservava | zzzz
-  pior_caso_bmh_20MB.txt    baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa   (b + 49 letras a)
-  ab_2MB.txt                abab | aaaaaaaaab
-  alfabeto_2MB.txt          abc | qwertyuiopasdfghjklzxcvbnm
+  teste1.txt         de um | Mesmo sem saber o que o futuro reservava | zzzz
+  teste2.txt    baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa   (b + 49 letras a)
+  teste3.txt                abab | aaaaaaaaab
+  teste4.txt          abc | qwertyuiopasdfghjklzxcvbnm
 
 GRAFICO (opcao 6 do programa -> resultados.csv)
   Na opcao 6, informe Testes/texto_pt_20MB.txt e um padrao. O programa usa 10%, 20%,
