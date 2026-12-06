@@ -13,9 +13,9 @@ PADROES SUGERIDOS PARA DIGITAR
   teste4.txt          abc | qwertyuiopasdfghjklzxcvbnm
 
 GRAFICO (opcao 6 do programa -> resultados.csv)
-  Na opcao 6, informe Testes/texto_pt_20MB.txt e um padrao. O programa usa 10%, 20%,
+  Na opcao 6, informe Testes/teste1.txt e um padrao. O programa usa 10%, 20%,
   ..., 100% do texto e grava resultados.csv. Depois:
-  python Testes/grafico.py resultados.csv grafico.png
+  python3 Testes/grafico.py resultados.csv grafico.png
   
 
-CIFRA (opcoes 2, 3 e 4): use texto_pt_20KB_para_cifra.txt.
+CIFRA (opcoes 2, 3 e 4): use teste5.txt
